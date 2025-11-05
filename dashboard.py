@@ -75,12 +75,16 @@ def load_latest_csv(path: str) -> pd.DataFrame:
 @st.cache_data
 def download_from_drive(file_id: str, api_key: str) -> pd.DataFrame:
     """Загружает CSV из Google Drive."""
+    import io
+
     url = f"https://www.googleapis.com/drive/v3/files/{file_id}?alt=media&key={api_key}"
     r = requests.get(url)
     if r.status_code != 200:
         st.error(f"❌ Ошибка загрузки с Google Drive: {r.status_code}")
         return pd.DataFrame()
-    return preprocess_df(pd.read_csv(pd.compat.StringIO(r.text)))
+
+    return preprocess_df(pd.read_csv(io.StringIO(r.text)))
+
 
 
 # ==== основной блок ====
